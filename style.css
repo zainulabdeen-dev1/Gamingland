@@ -1,6 +1,10 @@
 body{
 padding: 0; background-image: url(jbareham_201201_ecl1050_goty_2020_top_50_02.0.jpg); 
-margin: 0; background-repeat: no-repeat;background-size: 1355px  291px; margin-top: 2cm; width: 1000px;} 
+margin: 0; background-repeat: no-repeat;
+background-size: 100% clamp(150px, 21.5vw, 291px); /* was 1355px 291px */
+margin-top: 2cm;
+width: auto; /* was 1000px */
+}
 .nav{
    list-style-type: none;
    background-color:#210e0e; margin-top: 5cm;
@@ -8,35 +12,54 @@ margin: 0; background-repeat: no-repeat;background-size: 1355px  291px; margin-t
    .nav li {
  display: inline-block; padding: 30px; transition: 0.2s; margin-left: 50px;margin-top: -0.25cm; margin-bottom: auto;}
  .nav li button{
-   background-color: blueviolet; height:35px; width: 100px;font-size: larger; transition-duration:  0.4s; margin-top: -4cm;margin-bottom: 2cm;
+   background-color: blueviolet;
+   min-height: 35px; /* was height: 35px */
+   min-width: 100px; /* was width: 100px */
+   padding: 0.2em 0.8em;
+   font-size: larger; transition-duration:  0.4s; margin-top: -4cm;margin-bottom: 2cm;
    transition-property: all;box-shadow: 1px 1px 3px white ; 
       }
    .nav li button:hover{
    background-color: aquamarine; border-radius: 20px; color: black; 
       }
 .container{
-   display: flex; width: 800px; height: 2800px;align-content: space-around;  border: 0.5px solid blue;
-   margin-left:98px; margin-top: 0.8cm;
-   background-size: 1340px 1268px; background-image: url(cool-geometric-triangular-figure-neon-laser-light-great-backgrounds-wallpapers_181624-9331.jpg);margin-bottom: 10px;flex-flow: wrap; background-repeat: repeat-y; 
+   display: flex;
+   width: 58%;          /* was 800px */
+   min-height: 100vh;   /* was height: 2800px, now grows with content */
+   align-content: space-around;  border: 0.5px solid blue;
+   margin-left: 7%;     /* was 98px */
+   margin-top: 0.8cm;
+   background-size: 100% auto; /* was 1340px 1268px */
+   background-image: url(cool-geometric-triangular-figure-neon-laser-light-great-backgrounds-wallpapers_181624-9331.jpg);margin-bottom: 10px;flex-flow: wrap; background-repeat: repeat-y; 
 }
 .item{
-   width: 350px; box-sizing: border-box;  background-color: black; color: whitesmoke;box-shadow: 0 5px 8px 0px white; margin-left: auto; margin-right: auto; margin-top: -10px; margin-bottom: auto;
+   width: min(350px, 46%); /* was 350px */
+   box-sizing: border-box;  background-color: black; color: whitesmoke;box-shadow: 0 5px 8px 0px white; margin-left: auto; margin-right: auto; margin-top: -10px; margin-bottom: auto;
    height: auto; text-transform: capitalize;flex-wrap: wrap; 
 }
 .container img{
-   width: 350px;
-   height: 200px;padding-left: -20px; position: relative; transition-duration: 0.s;transition-property: width,height,overflow; border-radius: 5px;}
+   width: 100%;            /* was 350px */
+   height: auto;           /* was 200px */
+   aspect-ratio: 7 / 4;    /* keeps the old 350x200 shape */
+   object-fit: cover;
+   padding-left: -20px; position: relative; transition-duration: 0.s;transition-property: width,height,overflow; border-radius: 5px;}
    .container img:hover{
-width: 352px;height: aut; overflow: hidden;
+width: 100.6%; /* was 352px */
+height: auto;  /* was "aut" (typo) */
+overflow: hidden;
    }
 #btn{
-   background-color: green; color: wheat; margin-bottom: auto;margin-top: 20px;margin-left: 6.5cm; height: 1cm; font-size: larger;transition-duration: 0.2s;transition-property: all;
+   background-color: green; color: wheat; margin-bottom: auto;margin-top: 20px;margin-left: 6.5cm;
+   min-height: 1cm; /* was height: 1cm */
+   font-size: larger;transition-duration: 0.2s;transition-property: all;
 }
 #btn:hover{
    background-color:black;color: white; border-radius: 10px;
 }
 #btn1{
-   background-color: green; color: wheat; margin-bottom: auto;margin-top: 40px;margin-left: 6.5cm; height: 1cm; font-size: larger; 
+   background-color: green; color: wheat; margin-bottom: auto;margin-top: 40px;margin-left: 6.5cm;
+   min-height: 1cm; /* was height: 1cm */
+   font-size: larger; 
 }
 #head{
   padding-left: 13.5cm; color: wheat; margin-left:-3.4cm;}
@@ -44,10 +67,14 @@ width: 352px;height: aut; overflow: hidden;
    padding-left: 15.5cm;
 }  
 #back{
-  background-image: url(1000_F_323880864_TPsH5ropjEBo1ViILJmcFHJqsBzorxUB.jpg); margin-top: 0cm; margin-left: -10px;width: 1359px; background-attachment: fixed;
+  background-image: url(1000_F_323880864_TPsH5ropjEBo1ViILJmcFHJqsBzorxUB.jpg); margin-top: 0cm; margin-left: -10px;
+  width: calc(100% + 10px); /* was 1359px */
+  background-attachment: fixed;
 }
 .footer{
-   height: 60px; background-color: Black; color: white;width:1349px;
+   min-height: 60px;  /* was height: 60px */
+   background-color: Black; color: white;
+   width: 100%;       /* was 1349px */
 }
 a{
    color: royalblue;
@@ -63,7 +90,10 @@ a::after{
    list-style-type: none; display: inline-block;
 }
 #fiii{
-      display: inline-block; padding-left: auto;padding-top:auto; padding-bottom: auto; padding-right: auto; background-color: red; width:130px; height: 31px; margin-left: 25px;transition-duration: 0.5s;transition-property:border-radius;color: white; margin-top: auto;margin-bottom: auto; border-radius: 5px;
+      display: inline-block; padding-left: auto;padding-top:auto; padding-bottom: auto; padding-right: auto; background-color: red;
+      min-width: 130px;  /* was width: 130px */
+      min-height: 31px;  /* was height: 31px */
+      margin-left: 25px;transition-duration: 0.5s;transition-property:border-radius;color: white; margin-top: auto;margin-bottom: auto; border-radius: 5px;
 }
 #fiii:hover{
    background-color:greenyellow; color: Red; border-radius: 20px;
@@ -81,11 +111,18 @@ ol li button p{
    font-size: xx-large; 
 }
 .ad{
-   background-color:white;display: flex;  justify-content: center; width:380px; height: 2770px;justify-content: center; flex-wrap: wrap;
-float: right;margin-top: 6.5cm; margin-right: 50px;position: sticky; margin-left:10px;
+   background-color:white;display: flex;  justify-content: center;
+   width: 28%;          /* was 380px */
+   min-height: 100vh;   /* was height: 2770px */
+   justify-content: center; flex-wrap: wrap;
+float: right;margin-top: 6.5cm; margin-right: 3.5%; /* was 50px */
+position: sticky; margin-left:10px;
 }
  #adh{
-   background-color: blue; background-size: 380px 50px;width:350px; height: 45px; margin-top: 2px; border-radius: 30px;text-align: center; padding-top: auto; padding-top: 10px; font-family: sans-serif; text-transform: uppercase; animation-duration: 5s;animation-name: change;animation-delay: 0.5s; animation-iteration-count: infinite;
+   background-color: blue; background-size: 100% 100%; /* was 380px 50px */
+   width: 92%;          /* was 350px */
+   min-height: 45px;    /* was height: 45px */
+   margin-top: 2px; border-radius: 30px;text-align: center; padding-top: auto; padding-top: 10px; font-family: sans-serif; text-transform: uppercase; animation-duration: 5s;animation-name: change;animation-delay: 0.5s; animation-iteration-count: infinite;
 }
 @keyframes change {
    0%{ background-color: blue;}
@@ -101,19 +138,31 @@ float: right;margin-top: 6.5cm; margin-right: 50px;position: sticky; margin-left
 margin: 20px 30px;
 }
 #order li{
-   display: inline-block;list-style-type: none;margin: 0px 10px;width: 45px;height: 45px;border-radius: 50%;text-align: center;font-size: 22px; font-weight: 500; line-height: 45px;cursor: pointer;
+   --size: 2.8rem; /* was 45px, used for width, height and line-height */
+   display: inline-block;list-style-type: none;margin: 0px 10px;width: var(--size);height: var(--size);border-radius: 50%;text-align: center;font-size: 22px; font-weight: 500; line-height: var(--size);cursor: pointer;
 }
 .btn1,.btn2{
    display: inline-flex;align-items: center;font-size: 22px;font-weight: 500;color:#383838 ;background: transparent;outline: none;border: none; cursor: pointer;
 }
 .btn1 img{
-   width: 24px;margin-right: 15px;
+   width: 1.1em; /* was 24px */
+   margin-right: 15px;
 }
 .btn2 img{
-   width: 24px;margin-right: 15px; transform: rotate(180deg);
+   width: 1.1em; /* was 24px */
+   margin-right: 15px; transform: rotate(180deg);
 }
 ul li.active{
 color: #fff;
 background-image: linear-gradient(#ff4568, #ff4568);
 background-repeat: no-repeat;
+}
+
+/* Small screens: stack the layout instead of squeezing it */
+@media (max-width: 768px){
+   .container{ width: 90%; margin-left: 5%; }
+   .item{ width: 100%; }
+   .ad{ float: none; position: static; width: 90%; margin: 1cm 5%; min-height: 0; }
+   #head, #img{ padding-left: 0; margin-left: 0; }
+   #btn, #btn1{ margin-left: 1rem; }
 }
