@@ -4,7 +4,7 @@ margin: 0; background-repeat: no-repeat;background-size: 1355px  291px; margin-t
 .nav{
    list-style-type: none;
    background-color:#210e0e; margin-top: 5cm;
-   color: white; margin: 0px; border-radius: 3cm; border-style:double; border-color: greenyellow;margin-top: 3cm; height: 57px; width: 1300px;}
+   color: white; margin: 0px; border-radius: 3cm; border-style:double; border-color: greenyellow;margin-top: 3cm;}
    .nav li {
  display: inline-block; padding: 30px; transition: 0.2s; margin-left: 50px;margin-top: -0.25cm; margin-bottom: auto;}
  .nav li button{
